@@ -25,7 +25,7 @@ NOT_PRECACHED_PREFIXES = ("LICENSE", "licenses/")
 REMOVED = {"_headers", ".htaccess"}
 
 HEAD_INSERT = """  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <link rel="apple-touch-icon" href="./ipad-icons/icon-180.png">
   <script>
     // The web build has no Korean font, so a Korean interface shows empty boxes.
     // Report English to the app in that case; other languages are left alone.
@@ -95,7 +95,7 @@ def main() -> None:
     index.write_text(html.replace("</head>", HEAD_INSERT + "</head>", 1), encoding="utf-8")
 
     shutil.copy(TEMPLATES / "manifest.webmanifest", out / "manifest.webmanifest")
-    shutil.copytree(TEMPLATES / "icons", out / "icons")
+    shutil.copytree(TEMPLATES / "icons", out / "ipad-icons")
     (out / ".nojekyll").write_text("", encoding="utf-8")
 
     files = precache_list(out)
